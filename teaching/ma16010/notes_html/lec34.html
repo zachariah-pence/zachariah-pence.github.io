@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Lecture 34: Exponential Growth</title>
+		<script>
+			window.MathJax = {
+				tex: {
+					inlineMath: [['\\(', '\\)']],
+					displayMath: [['\\[', '\\]']],
+					processEscapes: true
+				},
+				options: {
+					skipHtmlTags: [
+						'script',
+						'noscript',
+						'style',
+						'textarea',
+						'code',
+						'pre'
+					]
+				}
+			}
+		</script>
+		<script
+			defer
+			src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+		<script>
+			window.D2L = { mathJaxLoaded: true }
+		</script>
+		<style>
+			@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+			:root {
+				--purple: #581c87;
+				--purple-50: #faf5ff;
+				--purple-100: #f3e8ff;
+				--indigo-600: #4f46e5;
+				--indigo-50: #eef2ff;
+				--slate-900: #1e293b;
+				--slate-700: #334155;
+				--slate-400: #595959;
+				--slate-300: #cbd5e1;
+				--slate-200: #e2e8f0;
+				--slate-50: #f8fafc;
+				--rose-500: #f43f5e;
+				--rose-700: #be123c;
+				--rose-50: #fff1f2;
+				--emerald-600: #059669;
+				--emerald-700: #047857;
+				--emerald-50: #ecfdf5;
+				--amber-600: #d97706;
+				--amber-700: #b45309;
+				--amber-50: #fffbeb;
+				--fg-1: var(--slate-900);
+				--fg-2: var(--slate-700);
+				--fg-3: var(--slate-400);
+				--border: var(--slate-200);
+				--rule: var(--slate-300);
+				--accent: var(--purple);
+				--bg: #ffffff;
+				--bg-soft: var(--slate-50);
+				--font-display:
+					'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI',
+					sans-serif;
+				--font-body:
+					'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+					Roboto, sans-serif;
+				--font-mono:
+					ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas,
+					monospace;
+				--measure: 68ch;
+			}
+			#main * {
+				box-sizing: border-box;
+			}
+			html {
+				-webkit-text-size-adjust: 100%;
+			}
+			body {
+				margin: 0;
+				background: var(--bg);
+				color: var(--fg-1);
+				font-family: var(--font-body);
+				font-size: 1.0625rem;
+				line-height: 1.65;
+				text-rendering: optimizeLegibility;
+				-webkit-font-smoothing: antialiased;
+			}
+			#main {
+				max-width: 920px;
+				margin: 0 auto;
+				padding: 4rem 3.5rem 6rem;
+			}
+			@media (max-width: 640px) {
+				#main {
+					padding: 2rem 1.25rem 4rem;
+				}
+				body {
+					font-size: 1rem;
+				}
+			}
+			#main > * + * {
+				margin-top: 1.1em;
+			}
+			a:focus-visible {
+				outline: 3px solid var(--accent);
+				outline-offset: 2px;
+				border-radius: 2px;
+			}
+			h1,
+			h2,
+			h3,
+			h4,
+			h5,
+			h6 {
+				font-family: var(--font-display);
+				margin: 2.2em 0 0.4em;
+				font-weight: 700;
+				line-height: 1.25;
+				letter-spacing: -0.01em;
+			}
+			h2 {
+				font-size: 2.25rem;
+				margin-top: 1.6em;
+				letter-spacing: -0.014em;
+			}
+			h3 {
+				font-size: 1.75rem;
+				letter-spacing: -0.012em;
+				padding-bottom: 0.5rem;
+				border-bottom: 1px solid var(--border);
+			}
+			h4 {
+				font-size: 1.375rem;
+			}
+			h5 {
+				font-size: 1.125rem;
+				color: var(--fg-2);
+				text-transform: uppercase;
+				letter-spacing: 0.06em;
+			}
+			h6 {
+				font-size: 1rem;
+			}
+			p {
+				margin: 0 0 1.1em;
+			}
+			strong {
+				font-weight: 700;
+			}
+			em {
+				font-style: italic;
+			}
+			small {
+				font-size: 0.85em;
+				color: var(--fg-2);
+			}
+			del {
+				color: var(--fg-3);
+			}
+			ins {
+				background: var(--emerald-50);
+				text-decoration: none;
+				padding: 0 0.125rem;
+				border-radius: 2px;
+			}
+			mark {
+				background: #fef9c3;
+				color: var(--slate-900);
+				padding: 0 0.1875rem;
+				border-radius: 2px;
+			}
+			sub,
+			sup {
+				font-size: 0.75em;
+			}
+			abbr[title] {
+				border-bottom: 1px dotted var(--fg-3);
+				cursor: help;
+			}
+			a {
+				color: var(--accent);
+				text-decoration: underline;
+				text-decoration-color: var(--purple-100);
+				text-underline-offset: 3px;
+				text-decoration-thickness: 1.5px;
+				transition: text-decoration-color 120ms;
+			}
+			a:hover {
+				text-decoration-color: var(--accent);
+			}
+			ul,
+			ol {
+				padding-left: 1.6em;
+			}
+			li {
+				margin: 0.35em 0;
+			}
+			ul ul,
+			ol ol,
+			ul ol,
+			ol ul {
+				margin-top: 0.35em;
+				margin-bottom: 0.35em;
+			}
+			dl {
+				display: grid;
+				grid-template-columns: max-content 1fr;
+				column-gap: 24px;
+				row-gap: 8px;
+			}
+			dt {
+				font-family: var(--font-display);
+				font-weight: 700;
+			}
+			dd {
+				margin: 0;
+				color: var(--fg-2);
+			}
+			blockquote {
+				margin: 1.6em 0;
+				padding: 0.875rem 1.375rem;
+				border-left: 4px solid var(--accent);
+				background: var(--purple-50);
+				border-radius: 0 12px 12px 0;
+				font-style: italic;
+			}
+			blockquote > :last-child {
+				margin-bottom: 0;
+			}
+			blockquote cite {
+				display: block;
+				margin-top: 0.5rem;
+				font-style: normal;
+				font-size: 0.85em;
+				color: var(--fg-2);
+			}
+			blockquote cite::before {
+				content: '— ';
+				color: var(--fg-3);
+			}
+			code {
+				font-family: var(--font-mono);
+				font-size: 0.88em;
+				background: var(--bg-soft);
+				color: var(--slate-900);
+				padding: 0.125rem 0.375rem;
+				border-radius: 6px;
+				border: 1px solid var(--border);
+			}
+			pre {
+				font-family: var(--font-mono);
+				font-size: 0.875rem;
+				line-height: 1.55;
+				background: var(--slate-900);
+				color: #e2e8f0;
+				padding: 1.125rem 1.375rem;
+				border-radius: 12px;
+				overflow-x: auto;
+				margin: 1.6em 0;
+			}
+			pre code {
+				background: transparent;
+				border: 0;
+				padding: 0;
+				font-size: inherit;
+				color: inherit;
+				border-radius: 0;
+			}
+			kbd {
+				font-family: var(--font-mono);
+				font-size: 0.82em;
+				padding: 0.125rem 0.4375rem;
+				background: #fff;
+				border: 1px solid var(--rule);
+				border-bottom-width: 2px;
+				border-radius: 5px;
+				box-shadow: 0 1px 0 var(--rule);
+			}
+			mjx-container[jax][display='true'] {
+				display: block;
+				margin: 1.6em auto;
+				padding: 1.5rem 1.75rem;
+				background: var(--bg-soft);
+				border: 1px solid var(--border);
+				border-radius: 12px;
+				text-align: center;
+				font-family: var(--font-math);
+				font-size: 1.375rem;
+				overflow-x: auto;
+				position: relative;
+			}
+			figure,
+			figcaption details summary {
+				text-align: center;
+			}
+			figure {
+				margin: 2em 0;
+				padding: 0;
+			}
+			figure img,
+			figure svg,
+			figure video {
+				max-width: 100%;
+				height: auto;
+				border-radius: 10px;
+				background: var(--bg-soft);
+				border: 1px solid var(--border);
+			}
+			figcaption {
+				margin-top: 0.75rem;
+				font-size: 0.875rem;
+				color: var(--fg-2);
+				font-style: italic;
+				max-width: var(--measure);
+				margin-left: auto;
+				margin-right: auto;
+			}
+			figcaption details {
+				text-align: left;
+			}
+			figcaption strong {
+				font-style: normal;
+				color: var(--fg-1);
+			}
+			.table-wrap {
+				overflow-x: auto;
+				margin: 1.6em 0;
+			}
+			table {
+				border-collapse: collapse;
+				width: 100%;
+				font-size: 0.9375rem;
+			}
+			thead th {
+				font-family: var(--font-display);
+				font-weight: 700;
+				font-size: 0.75rem;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+				color: var(--fg-2);
+				text-align: left;
+				padding: 0.625rem 0.875rem;
+				border-bottom: 2px solid var(--rule);
+			}
+			tbody td {
+				padding: 0.625rem 0.875rem;
+				border-bottom: 1px solid var(--border);
+			}
+			tbody tr:hover td {
+				background: var(--bg-soft);
+			}
+			tfoot td {
+				padding: 0.625rem 0.875rem;
+				font-family: var(--font-display);
+				font-weight: 700;
+				border-top: 2px solid var(--rule);
+			}
+			.callout {
+				display: grid;
+				grid-template-columns: 28px 1fr;
+				gap: 14px;
+				padding: 1rem 1.125rem;
+				border-radius: 12px;
+				border-left: 4px solid;
+				margin: 1.6em 0;
+				align-items: start;
+			}
+			.callout > svg,
+			.conversion-error-title > svg {
+				width: 22px;
+				height: 22px;
+				margin-top: 0.125rem;
+				flex: 0 0 auto;
+			}
+			.callout > div > :first-child {
+				margin-top: 0;
+			}
+			.callout > div > :last-child {
+				margin-bottom: 0;
+			}
+			.callout p,
+			.conversion-error p {
+				font-size: 0.9375rem;
+			}
+			.callout-title,
+			.conversion-error-title {
+				font-family: var(--font-display);
+				font-weight: 700;
+				font-size: 0.875rem;
+				letter-spacing: 0.02em;
+				margin: 0 0 0.25rem;
+			}
+			.callout.note {
+				background: var(--indigo-50);
+				border-color: var(--indigo-600);
+			}
+			.callout.tip {
+				background: var(--emerald-50);
+				border-color: var(--emerald-600);
+			}
+			.callout.warn {
+				background: var(--amber-50);
+				border-color: var(--amber-600);
+			}
+			.callout.danger {
+				background: var(--rose-50);
+				border-color: var(--rose-500);
+			}
+			.callout.note .callout-title {
+				color: var(--indigo-600);
+			}
+			.callout.tip .callout-title {
+				color: var(--emerald-700);
+			}
+			.callout.warn .callout-title {
+				color: var(--amber-700);
+			}
+			.callout.danger .callout-title {
+				color: var(--rose-700);
+			}
+			.callout.note > svg {
+				color: var(--indigo-600);
+			}
+			.callout.tip > svg {
+				color: var(--emerald-700);
+			}
+			.callout.warn > svg {
+				color: var(--amber-700);
+			}
+			.callout.danger > svg {
+				color: var(--rose-700);
+			}
+			.conversion-error {
+				background: var(--rose-50);
+				border: 2px solid var(--rose-700);
+				border-radius: 12px;
+			}
+			.conversion-error-title {
+				background: var(--rose-700);
+				color: #fff;
+				padding: 0 1.125rem 0.5rem 1.125rem;
+				display: flex;
+				border-radius: 10px 10px 0 0;
+			}
+			.conversion-error-title > svg {
+				margin: 0.5rem 1.35rem 0 0;
+			}
+			.conversion-error .conversion-error-title > p {
+				margin: 0.5rem 0 0 0;
+				padding: 0;
+			}
+			.conversion-error p {
+				padding: 0.5rem 1.125rem 0rem 1.125rem;
+			}
+			hr {
+				border: 0;
+				height: 1px;
+				background: var(--border);
+				margin: 2.2em 0;
+			}
+			.footnote-ref a {
+				font-size: 0.75em;
+				vertical-align: super;
+				padding: 0 0.25rem;
+				text-decoration: none;
+				color: var(--accent);
+				font-weight: 700;
+			}
+			.footnotes {
+				margin-top: 3em;
+				padding-top: 1.6em;
+				border-top: 1px solid var(--border);
+				font-size: 0.875rem;
+				color: var(--fg-2);
+			}
+			.footnotes ol {
+				padding-left: 1.4em;
+			}
+			.footnotes li {
+				margin: 0.5em 0;
+			}
+			.footnotes a.back {
+				margin-left: 0.375rem;
+				text-decoration: none;
+			}
+			@media print {
+				body {
+					font-size: 0.916667rem;
+					color: #000;
+					background: #fff;
+				}
+				#main {
+					max-width: none;
+					padding: 0;
+				}
+				h2 {
+					break-after: avoid;
+				}
+				figure,
+				pre,
+				.math-display,
+				table {
+					break-inside: avoid;
+				}
+				a {
+					color: #000;
+					text-decoration: underline;
+				}
+				a[href]::after {
+					content: ' (' attr(href) ')';
+					font-size: 0.85em;
+					color: #555;
+				}
+				.callout {
+					border-left-width: 3px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<article id="main">
+			<p><strong>NOTE:</strong> You may view the original PDFs of the notes written
+				in class by clicking on the link for the <a href="../notes/lec34_130.pdf">1:30 Section</a>
+				or <a href="../notes/lec34_230.pdf">2:30 Section</a>, respectively.
+			</p>
+			<section>
+				<h2>Lecture 34: Exponential Growth</h2>
+				<p>
+					<strong>Goal:</strong> Discuss situations governed by the
+					equation \( P(t) = P_0 e^{kt} \) for \( k > 0 \).
+				</p>
+				<p>We want to study the differential equation</p>
+				\[ \frac{dy}{dt} = ky \qquad (k \text{ is a constant}) \]
+				<p>
+					To solve, we use <strong>Separation of Variables</strong>.
+				</p>
+				<div class="callout note">
+					<svg
+						aria-hidden="true"
+						viewBox="0 0 24 24"
+						fill="currentColor">
+						<path
+							d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z" />
+					</svg>
+					<div>
+						<p class="callout-title">NOTE:</p>
+						<p>
+							You do <strong>NOT</strong> need to
+					know how to do this technique until MA 16020. However, you
+					<strong>WILL</strong> need to know the final answer at the
+					end of this calculation.
+						</p>
+					</div>
+				</div>
+
+				\[ \begin{gathered} \frac{dy}{dt} = ky \\[0.5em] \frac{dy}{dt} =
+				\frac{k}{\frac{1}{y}} \\[0.5em] \frac{1}{y}\,dy = k\,dt
+				\\[0.5em] \int \frac{1}{y}\,dy = \int k\,dt \\[0.5em] \ln|y| +
+				C_1 = kt + C_2 \\[0.5em] \ln|y| = kt + \left[C_2 - C_1\right]
+				\\[0.5em] |y| = e^{kt + [C_2 - C_1]} \\[0.5em] |y| = e^{C_2 -
+				C_1} e^{kt} \\[0.5em] y = \left[\pm e^{C_2 - C_1}\right] e^{kt}
+				\end{gathered} \]
+				<p>
+					\( \pm e^{C_2 - C_1} \) is an arbitrary constant, which we
+					will call \( C \).
+				</p>
+				<p>So the general solution is \( y(t) = Ce^{kt} \).</p>
+				<p>
+					<strong>Question:</strong> What if we add the initial
+					condition \( y(0) = P_0 \)?
+				</p>
+				
+				\[ \begin{gathered} P_0 \overset{\textrm{should}}{=}y(0) = Ce^{k \cdot 0} = C \cdot 1 = C
+				\\[0.5em] C = P_0 \end{gathered} \]
+				<p>
+					<strong>Theorem/Definition.</strong> The solution to the IVP
+				</p>
+				\[ \begin{cases} \dfrac{dy}{dt} = ky \\ y(0) = P_0 \end{cases}
+				\]
+				<p>
+					is \( y(t) = P_0 e^{kt} \). The quantity \( k \)
+					is called the <strong>proportionality constant</strong> or
+					the <strong>growth rate</strong>. \( P_0 \) is the
+					<strong>initial value</strong>. When \( P_0, k > 0 \), the
+					equation \( y(t) = P_0 e^{kt} \) is called the
+					<strong>exponential growth</strong> model.
+				</p>
+				<section>
+					<h3>Example 1.</h3>
+					<p>
+						An initial population of 2 protozoa grows according to
+					</p>
+					\[ \frac{dP}{dt} = 0.8P \]
+					<p>
+						where \( P(t) \) is the population after \( t \) days.
+						Find \( P(6) \).
+					</p>
+					<p>We need to solve the IVP</p>
+					\[ \begin{cases} \dfrac{dP}{dt} = 0.8P \\ P(0) = 2
+					\end{cases} \]
+					<p>
+						The solution takes the form \( P(t) = P_0 e^{kt} \),
+						which in this problem \( P_0 = 2 \) and \( k = 0.8 \).
+						So,
+					</p>
+					\[ P(t) = 2e^{0.8t} \]
+					<p>
+						Meaning \( P(6) = 2e^{0.8(6)} \approx 243 \) members in
+						the population.
+					</p>
+				</section>
+				<section>
+					<h3>Example 2.</h3>
+					<p>
+						A colony of <em>E. coli</em> starts with an initial
+						population of 60 cells, then doubles every 20 minutes.
+					</p>
+					<ol type="a">
+						<li>Find the number of cells after 8 hours.</li>
+					</ol>
+					<p>
+						We know \( P(t) = P_0 e^{kt} \) where \( t \) is the
+						time in <strong>hours</strong>. Here \( P_0 = 60 \).
+						Since the population doubles every 20 minutes
+						\(\left(\frac{1}{3}\text{ hours}\right)\)
+					</p>
+					\[ \begin{gathered} 120 = 60 e^{k\left(\frac{1}{3}\right)}
+					\\[0.5em] 2 = e^{\frac{k}{3}} \\[0.5em] \ln(2) =
+					\ln\left(e^{\frac{k}{3}}\right) \\[0.5em] \ln(2) =
+					\frac{k}{3} \\[0.5em] k = 3\ln(2) \end{gathered} \]
+					<p>Therefore, \( P(t) = 60e^{3\ln(2)t} \) meaning</p>
+					\[ \begin{gathered} P(8) = 60e^{3\ln(2)\cdot 8} =
+					60e^{24\ln(2)} = 60\cdot 2^{24} \\[0.5em] =
+					1{,}006{,}632{,}960 \end{gathered} \]
+					<p>
+						Ie, there are 1,006,632,960 cells in the population
+						after 8 hours.
+					</p>
+					<ol type="a" start="2">
+						<li>
+							<p>When will the population reach 20,000 cells?</p>
+							<p>We need to solve \( P(t) = 20{,}000 \)</p>
+							\[ \begin{gathered} P(t) = 20000 \\[0.5em]
+							60e^{3\ln(2)t} = 20000 \\[0.5em] e^{3\ln(2)t} = 333
+							+ \frac{1}{3} \\[0.5em] \ln\left(e^{3\ln(2)t}\right)
+							= \ln\left(333 + \frac{1}{3}\right) \\[0.5em]
+							3\ln(2)t = \ln\left(333 + \frac{1}{3}\right)
+							\\[0.5em] t = \frac{\ln\left(333 +
+							\frac{1}{3}\right)}{3\ln(2)} \\[0.5em] t \approx
+							2.7936 \text{ hours} \end{gathered} \]
+						</li>
+					</ol>
+				</section>
+				<section>
+					<h3>Example 3.</h3>
+					<p>
+						A population has 600 members after 2 hours. Six years
+						later it has a population of 75,000. Assuming
+						exponential growth, find the population after \( t \)
+						years.
+					</p>
+					<p>
+						We assume the population at time \( t \) \( P(t) = P_0
+						e^{kt} \). We know \( P(2) = 600 \) and \( P(8) = 75000
+						\). So, we need to find \( P_0 \) and \( k \) such that
+					</p>
+					\[ \begin{cases} 600 = P_0 e^{2k} \\ 75000 = P_0 e^{8k}
+					\end{cases} \]
+					<p>
+						Solving for \( P_0 \) in the first equation we get \(
+						P_0 = \dfrac{600}{e^{2k}} \). Hence,
+					</p>
+					\[ \begin{gathered} 75000 = \frac{600}{e^{2k}} e^{8k}
+					\\[0.5em] 75000 = 600 e^{6k} \\[0.5em] e^{6k} = 125
+					\\[0.5em] \ln\left(e^{6k}\right) = \ln(125) \\[0.5em] 6k =
+					\ln(125) \\[0.5em] k = \frac{1}{6}\ln(125) \\[0.5em] k =
+					\frac{1}{6}\ln\left(5^3\right) \\[0.5em] k =
+					\frac{1}{2}\ln(5) \end{gathered} \]
+					<p>Thus,</p>
+					\[ P_0 = \frac{600}{e^{2k}} =
+					\frac{600}{e^{2\cdot\frac{1}{2}\ln 5}} = \frac{600}{e^{\ln
+					5}} = \frac{600}{5} = 120 \]
+					<p>Therefore, the population after \( t \) years is</p>
+					\[ P(t) = 120 e^{\frac{1}{2}\ln(5)t} \approx 120 e^{0.8047t}
+					\]
+				</section>
+			</section>
+			<section>
+				<h2>Continuously Compounded Interest</h2>
+				<p>
+					It is common to model the growth of an investment via
+					exponential growth. Let \( t \) be the time in years:
+				</p>
+				\[ P(t) = P_0 e^{kt} \]
+				<p>
+					\( P_0 \) is called the <strong>principal</strong> amount
+					and \( k \) is the <strong>annual interest</strong> rate (as
+					a decimal).
+				</p>
+				<section>
+					<h3>Example 4.</h3>
+					<p>$3000 is invested at 5% interest.</p>
+					<ol type="a">
+						<li>
+							<p>
+								Assuming continuously compounded interest, find
+								the amount in the account after \( t \) years.
+								
+							</p>
+							<p>In our exponential growth formula, \( P_0 = 3000
+								\) and \( k = 0.05 \). So,</p>
+							\[ P(t) = 3000 e^{0.05t} \]
+						</li>
+						<li>
+							<p>
+								Find the amount after 10, 20, 30, and 45 years.
+							</p>
+							<p>
+								We need to find \( P(10), P(20), P(30), \) and
+								\( P(45) \)
+							</p>
+							\[ \begin{gathered} P(10) = 3000 e^{0.05(10)}
+							\approx \$4{,}946.16 \\[0.5em] P(20) = 3000
+							e^{0.05(20)} \approx \$8{,}154.85 \\[0.5em] P(30) =
+							3000 e^{0.05(30)} \approx \$13{,}445.07 \\[0.5em]
+							P(45) = 3000 e^{0.05(45)} \approx \$28{,}463.21
+							\end{gathered} \]
+							<p>That is a 849% increase over the course of 45 years.</p>
+						</li>
+						<li>
+							<p>
+								How long will it take for the investment to
+								double?
+							</p>
+							<p>
+								We want to solve \( P(t) = 3000\cdot 2 = 6000 \)
+							</p>
+							\[ \begin{gathered} 6000 = 3000 e^{0.05t} \\[0.5em]
+							2 = e^{0.05t} \\[0.5em] \ln(2) = 0.05t \\[0.5em] t =
+							\frac{\ln(2)}{0.05} \\[0.5em] t \approx 13.86
+							\end{gathered} \]
+							<p>
+								Thus, it will take roughly 13.86 years for the
+								investment to double.
+							</p>
+						</li>
+					</ol>
+					<p>
+						<strong>Question:</strong> How long will it take for an
+						investment to double given \( r\% \) interest compounded
+						continuously? (Note \( \frac{r}{100} \) is \( r\% \) as
+						a decimal.)
+					</p>
+					<p>
+						Let \( P(t) = P_0 e^{kt} \), we keep \( P_0 \) arbitrary
+						and \( k = \frac{r}{100} \). We solve \( P(t) = 2\cdot
+						P_0 \):
+					</p>
+					\[ \begin{gathered} 2P_0 = P_0 e^{\frac{r}{100}t} \\[0.5em]
+					2 = e^{\frac{r}{100}t} \\[0.5em] \ln(2) = \frac{r}{100} t
+					\\[0.5em] t = \frac{\ln(2)\cdot 100}{r} \end{gathered} \]
+					<p>
+						<strong>Theorem</strong> (Rule of 72)<strong>.</strong>
+						The time it takes for an investment to double given \(
+						r\% \) compounded continuously is:
+					</p>
+					\[ t = \frac{\ln(2)\cdot 100}{r} \approx \frac{69}{r}
+					\approx \frac{70}{r} \approx \frac{72}{r} \]
+					<p>
+						For the previous example \( (r = 5) \), compare the
+						exact formula with the rule of 72:
+					</p>
+					<p>Exact time: \( t \approx 13.86 \) years</p>
+					<p>
+						Via Rule of 72: \( t \approx \frac{72}{5} = 14.5 \)
+						years
+					</p>
+					<div class="callout note">
+						<svg
+							aria-hidden="true"
+							viewBox="0 0 24 24"
+							fill="currentColor">
+							<path
+								d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z" />
+						</svg>
+						<div>
+							<p class="callout-title">NOTE:</p>
+							<p>
+								The main idea behind using 72 is 72 has a lot
+								more factors than 69 or 70. So, this is a
+								calculation that can be done quickly without a
+								calculator to get a rough idea of how long it
+								will take. It is only an approximation, but if we
+								are planning out this far into the future, 6
+								months won't make much of a difference.
+							</p>
+						</div>
+					</div>
+				</section>
+				<section>
+					<h3>Example 5.</h3>
+					<p>
+						$1000 is put into a HYSA. After 2 years, $1123.60
+						remains in the account. Assume continuously compounded
+						interest.
+					</p>
+					<ol type="a">
+						<li>
+							<p>
+								Find the amount in the HYSA after \( t \) years.
+							</p>
+							<p>
+								We know \( P_0 = 1000 \) and \( P(2) = 1123.60
+								\), we need to find \( k \):
+							</p>
+							\[ \begin{gathered} 1123.60 = 1000 e^{2k} \\[0.5em]
+							1.12360 = e^{2k} \\[0.5em] \ln(1.12360) = 2k
+							\\[0.5em] k = \frac{1}{2}\ln(1.12360) \\[0.5em] k
+							\approx 0.06 \end{gathered} \]
+							<p>So,</p>
+							\[ P(t) = 1000 e^{0.06t} \]
+						</li>
+						<li>
+							<p>
+								How long will it take for it to double? Compare
+								with the rule of 72.
+							</p>
+							<p>
+								You are more than welcome to use the formula \(
+								t = \frac{\ln(2)\cdot 100}{r} \) where \( r = 6
+								\). Though, I will redo the calculation for
+								completeness.
+							</p>
+							\[ \begin{gathered} 2000 = 1000 e^{0.06t} \\[0.5em]
+							2 = e^{0.06t} \\[0.5em] \ln(2) = 0.06t \\[0.5em] t =
+							\frac{\ln(2)}{0.06} \\[0.5em] t \approx 11.55 \text{
+							years} \end{gathered} \]
+							<p>Using the Rule of 72:</p>
+							\[ t \approx \frac{72}{6} = 12 \text{ years} \]
+						</li>
+					</ol>
+				</section>
+			</section>
+		</article>
+	</body>
+</html>
