@@ -656,7 +656,7 @@
 				<section>
 					<h3>Example 3.</h3>
 					<p>
-						A population has 600 members after 2 hours. Six years
+						A population has 600 members after 2 years. Six years
 						later it has a population of 75,000. Assuming
 						exponential growth, find the population after \( t \)
 						years.
@@ -842,6 +842,23 @@
 						</li>
 					</ol>
 				</section>
+			</section>
+			<section>
+				<h3>HW 34, Question 2</h3>
+				<p>We want to find \(y(9)\) where \(y(t)\) is a solution to the IVP:</p>
+				\[\begin{cases} 
+				\dfrac{dy}{dt} = 4y\\
+				y(2) = 450
+				\end{cases}
+				\]
+				We know the general solution to this takes the form \(y(t) = P_0e^{kt}\) and we are given \(k = 4\). So, 
+				we need to use the initial condition to find \(P_0\)
+				\begin{align*} 
+					y(t) =&~ P_0 e^{4t}\\
+					450 = y(2) =&~ P_0 e^8\\
+					P_0 =&~ \frac{450}{e^8} 
+				\end{align*} 
+				Therefore, \(\displaystyle y(t) = \frac{450}{e^8}e^{4t}\) implying \(P(9) = 450e^{28}\).
 			</section>
 		</article>
 	</body>
